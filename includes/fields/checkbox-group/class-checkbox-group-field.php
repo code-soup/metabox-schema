@@ -72,8 +72,8 @@ class Checkbox_Group_Field extends Abstract_Field {
 			return $this->apply_alphabetical_sort( $options );
 		}
 
-		// Only checked on top (no sort within groups)
-		if ( ! $sort_az && $checked_on_top ) {
+		// Only checked on top (no sort within groups).
+		if ( ! $sort_az ) {
 			return $this->apply_checked_on_top( $options );
 		}
 
