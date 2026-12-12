@@ -22,4 +22,7 @@
             <directory>includes</directory>
         </include>
     </source>
+    <php>
+        <const name="WP_DEBUG" value="true"/>
+    </php>
 </phpunit>
