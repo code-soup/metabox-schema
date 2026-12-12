@@ -298,10 +298,10 @@ class ProductDetailsMetabox {
 			$this->schema
 		);
 
-		if ( $validator->hasErrors() ) {
+		if ( $validator->has_errors() ) {
 			$this->storeErrors(
 				$post_id,
-				$validator->getErrors()
+				$validator->get_errors()
 			);
 			return;
 		}
