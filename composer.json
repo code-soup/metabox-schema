@@ -67,7 +67,8 @@
             "@test:integration"
         ],
         "test:unit": "phpunit --configuration phpunit.xml.dist --testsuite unit",
-        "test:integration": "phpunit --configuration phpunit.xml.dist --testsuite integration,e2e"
+        "test:integration": "phpunit --configuration phpunit.xml.dist --testsuite integration,e2e",
+        "test:coverage": "php -d pcov.enabled=1 -d pcov.directory=includes vendor/bin/phpunit --configuration phpunit.xml.dist --coverage-text --colors=never"
     },
     "scripts-descriptions": {
         "lint": "Lint PHP files against parse errors",
