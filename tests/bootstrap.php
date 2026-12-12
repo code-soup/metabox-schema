@@ -17,3 +17,7 @@ if (! defined('WP_DEBUG')) {
 
 require dirname(__DIR__) . '/tests/support/wp-function-stubs.php';
 require dirname(__DIR__) . '/vendor/autoload.php';
+require dirname(__DIR__) . '/tests/unit/Debug_HelperProbe.php';
+require dirname(__DIR__) . '/tests/support/FieldTestCase.php';
+require dirname(__DIR__) . '/tests/support/Throwing_Field.php';
+require dirname(__DIR__) . '/tests/support/Failing_Renderer.php';
