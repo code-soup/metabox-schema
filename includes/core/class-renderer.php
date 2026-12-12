@@ -93,6 +93,8 @@ class Renderer {
 	 *
 	 * @param array $config Configuration array with schema, entity, and form_prefix.
 	 * @throws \InvalidArgumentException If required config keys are missing.
+	 * @throws \InvalidArgumentException If form_prefix is missing or not a string.
+	 * @throws \InvalidArgumentException If entity config is present but not an object.
 	 */
 	public function render_fields( array $config ): void {
 		if ( ! isset( $config['schema'] ) || ! is_array( $config['schema'] ) ) {
@@ -380,6 +382,7 @@ class Renderer {
 	 */
 	protected function handle_render_error( \Exception $e ): void {
 		// Log to error log for production debugging.
+		// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- Intentional operator-visible failure logging.
 		error_log(
 			sprintf(
 				'Metabox Schema - Field rendering error: %s in %s:%d',

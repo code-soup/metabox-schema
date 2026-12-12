@@ -84,10 +84,6 @@ abstract class Abstract_Field {
 		}
 
 		// Validate form_prefix format matches sanitize_key() expectations.
-		if ( empty( trim( $config['form_prefix'] ) ) ) {
-			throw new \InvalidArgumentException( 'Form prefix cannot be empty' );
-		}
-
 		$sanitized_prefix = sanitize_key( $config['form_prefix'] );
 		if ( $sanitized_prefix !== $config['form_prefix'] ) {
 			throw new \InvalidArgumentException(
