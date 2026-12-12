@@ -72,8 +72,8 @@ class Checkbox_Group_Field extends Abstract_Field {
 			return $this->apply_alphabetical_sort( $options );
 		}
 
-		// Only checked on top (no sort within groups)
-		if ( ! $sort_az && $checked_on_top ) {
+		// Only checked on top (no sort within groups).
+		if ( ! $sort_az ) {
 			return $this->apply_checked_on_top( $options );
 		}
 
@@ -184,6 +184,11 @@ class Checkbox_Group_Field extends Abstract_Field {
 	 * @return bool True if selected.
 	 */
 	public function is_checked( string $option_value ): bool {
-		return in_array( $option_value, $this->get_value(), true );
+		$selected = array_map(
+			static fn( $value ): string => (string) $value,
+			$this->get_value()
+		);
+
+		return in_array( $option_value, $selected, true );
 	}
 }
