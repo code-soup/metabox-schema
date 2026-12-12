@@ -60,7 +60,7 @@ class Validator {
 			$value   = $data[ $field_name ] ?? null;
 
 			if ( $this->is_empty_value( $value ) ) {
-				$validated[ $field_name ] = $this->handle_empty_value( $field_name, $context );
+				$validated[ $field_name ] = $this->handle_empty_value( $field_name, $context, $field_config );
 				continue;
 			}
 
@@ -131,29 +131,34 @@ class Validator {
 	/**
 	 * Check if value is considered empty.
 	 *
-	 * Treats null and empty string as empty, but allows 0, '0', and boolean false.
+	 * Treats null, empty string, and empty arrays as empty, but allows 0, '0', and boolean false.
 	 * Boolean false is valid for checkbox/toggle fields when unchecked.
 	 *
 	 * @param mixed $value Value to check.
 	 * @return bool True if empty, false otherwise.
 	 */
 	protected function is_empty_value( $value ): bool {
-		return null === $value || '' === $value;
+		if ( null === $value || '' === $value ) {
+			return true;
+		}
+
+		return is_array( $value ) && array() === $value;
 	}
 
 	/**
 	 * Handle empty value validation.
 	 *
-	 * @param string $field_name Field name.
-	 * @param array  $context    Field context.
-	 * @return mixed Default value or empty string.
+	 * @param string $field_name   Field name.
+	 * @param array  $context      Field context.
+	 * @param array  $field_config Field configuration.
+	 * @return mixed Resolved default value.
 	 */
-	protected function handle_empty_value( string $field_name, array $context ) {
+	protected function handle_empty_value( string $field_name, array $context, array $field_config ) {
 		if ( $context['is_required'] ) {
 			$this->errors[ $field_name ] = $this->get_required_error( $context );
 		}
 
-		return $this->resolve_default( array( 'default' => '' ) );
+		return $this->resolve_default( $field_config );
 	}
 
 	/**
@@ -254,57 +259,56 @@ class Validator {
 	 * @param string $type  Field type.
 	 * @return mixed Sanitized value.
 	 */
-	protected function sanitize_by_type($value, string $type): mixed
-    {
-        switch ($type) {
-            case 'number':
-                if (!is_numeric($value)) {
-                    return $value;
-                }
-                // Preserve integer type when possible.
-                if ((string) (int) $value === (string) $value) {
-                    return (int) $value;
-                }
-                return (float) $value;
-            case 'email':
-                return sanitize_email($value);
-            case 'url':
-                return esc_url_raw($value);
-            case 'textarea':
-                return sanitize_textarea_field($value);
-            default:
-                /**
-                 * Filter sanitization for non-standard field types.
-                 *
-                 * Allows custom sanitization for field types not explicitly handled
-                 * by the validator (e.g., custom field types like checkbox_group).
-                 *
-                 * @param mixed|null $filtered_value Sanitized value. Return non-null to override default.
-                 * @param mixed      $value          Original unsanitized value.
-                 * @param string     $type           Field type.
-                 * @return mixed Sanitized value.
-                 */
-                $filtered_value = apply_filters(
-                    'codesoup_metabox_schema_sanitize_default',
-                    null,
-                    $value,
-                    $type
-                );
+	protected function sanitize_by_type( $value, string $type ): mixed {
+		switch ( $type ) {
+			case 'number':
+				if ( ! is_numeric( $value ) ) {
+					return $value;
+				}
+				// Preserve integer type when possible.
+				if ( (string) (int) $value === (string) $value ) {
+					return (int) $value;
+				}
+				return (float) $value;
+			case 'email':
+				return sanitize_email( $value );
+			case 'url':
+				return esc_url_raw( $value );
+			case 'textarea':
+				return sanitize_textarea_field( $value );
+			default:
+				/**
+				 * Filter sanitization for non-standard field types.
+				 *
+				 * Allows custom sanitization for field types not explicitly handled
+				 * by the validator (e.g., custom field types like checkbox_group).
+				 *
+				 * @param mixed|null $filtered_value Sanitized value. Return non-null to override default.
+				 * @param mixed      $value          Original unsanitized value.
+				 * @param string     $type           Field type.
+				 * @return mixed Sanitized value.
+				 */
+				$filtered_value = apply_filters(
+					'codesoup_metabox_schema_sanitize_default',
+					null,
+					$value,
+					$type
+				);
 
-                // If filter returned non-null value, use it.
-                if (null !== $filtered_value) {
-                    return $filtered_value;
-                }
+				// If filter returned non-null value, use it.
+				if ( null !== $filtered_value ) {
+					return $filtered_value;
+				}
 
-                // Handle arrays (e.g., checkbox groups, multi-selects).
-                if (is_array($value)) {
-                    return array_map('sanitize_text_field', $value);
-                }
+				// Handle arrays (e.g., checkbox groups, multi-selects).
+				if ( is_array( $value ) ) {
+					return array_map( 'sanitize_text_field', $value );
+				}
 
-                // Scalar values.
-                return sanitize_text_field(trim((string) $value));
-        }
-    }
+				// Scalar values.
+				return sanitize_text_field( trim( (string) $value ) );
+		}
+	}
 
 	/**
 	 * Check if value has validation errors.
@@ -314,6 +318,7 @@ class Validator {
 	 * @param mixed $value   Sanitized value to validate.
 	 * @param array $context Field context.
 	 * @return string|null Error message string if invalid, null if valid.
+	 * @throws \InvalidArgumentException If min or max validation config is not numeric.
 	 */
 	protected function has_validation_errors( $value, array $context ): ?string {
 		$validation = $context['validation'];
@@ -369,8 +374,15 @@ class Validator {
 			}
 		}
 
-		if ( 'select' === $type && ! empty( $context['options'] ) ) {
+		if ( ( 'select' === $type || 'radio' === $type ) && ! empty( $context['options'] ) ) {
 			$result = $this->validate_options( $value, $context['options'], $label, $errors );
+			if ( true !== $result ) {
+				return $result;
+			}
+		}
+
+		if ( 'checkbox_group' === $type && ! empty( $context['options'] ) ) {
+			$result = $this->validate_checkbox_group_options( $value, $context['options'], $label, $errors );
 			if ( true !== $result ) {
 				return $result;
 			}
@@ -389,17 +401,21 @@ class Validator {
 	/**
 	 * Validate minimum value or length.
 	 *
-	 * @param mixed      $value  Value to validate.
-	 * @param int|float  $min    Minimum value or length.
-	 * @param string     $type   Field type.
-	 * @param string     $label  Field label.
-	 * @param array      $errors Custom error messages.
+	 * @param mixed     $value  Value to validate.
+	 * @param int|float $min    Minimum value or length.
+	 * @param string    $type   Field type.
+	 * @param string    $label  Field label.
+	 * @param array     $errors Custom error messages.
 	 * @return string|bool True if valid, error message if invalid.
 	 */
 	protected function validate_min( $value, int|float $min, string $type, string $label, array $errors ): string|bool {
 		if ( 'number' === $type ) {
 			if ( ( $value - $min ) < -self::FLOAT_EPSILON ) {
 				return $this->get_error_message( $errors, 'min', '%s must be at least %d', $label, $min );
+			}
+		} elseif ( 'checkbox_group' === $type && is_array( $value ) ) {
+			if ( count( $value ) < $min ) {
+				return $this->get_error_message( $errors, 'min', '%s must have at least %d selections', $label, $min );
 			}
 		} elseif ( strlen( (string) $value ) < $min ) {
 			return $this->get_error_message( $errors, 'min', '%s must be at least %d characters', $label, $min );
@@ -411,17 +427,21 @@ class Validator {
 	/**
 	 * Validate maximum value or length.
 	 *
-	 * @param mixed      $value  Value to validate.
-	 * @param int|float  $max    Maximum value or length.
-	 * @param string     $type   Field type.
-	 * @param string     $label  Field label.
-	 * @param array      $errors Custom error messages.
+	 * @param mixed     $value  Value to validate.
+	 * @param int|float $max    Maximum value or length.
+	 * @param string    $type   Field type.
+	 * @param string    $label  Field label.
+	 * @param array     $errors Custom error messages.
 	 * @return string|bool True if valid, error message if invalid.
 	 */
 	protected function validate_max( $value, int|float $max, string $type, string $label, array $errors ): string|bool {
 		if ( 'number' === $type ) {
 			if ( ( $value - $max ) > self::FLOAT_EPSILON ) {
 				return $this->get_error_message( $errors, 'max', '%s must be at most %d', $label, $max );
+			}
+		} elseif ( 'checkbox_group' === $type && is_array( $value ) ) {
+			if ( count( $value ) > $max ) {
+				return $this->get_error_message( $errors, 'max', '%s must have at most %d selections', $label, $max );
 			}
 		} elseif ( strlen( (string) $value ) > $max ) {
 			return $this->get_error_message( $errors, 'max', '%s must be at most %d characters', $label, $max );
@@ -483,6 +503,30 @@ class Validator {
 
 		if ( ! $found ) {
 			return $this->get_error_message( $errors, 'options', '%s must be one of the available options', $label );
+		}
+
+		return true;
+	}
+
+	/**
+	 * Validate checkbox group selections against available options.
+	 *
+	 * @param mixed  $value   Value to validate (array of selected option keys).
+	 * @param array  $options Available options.
+	 * @param string $label   Field label.
+	 * @param array  $errors  Custom error messages.
+	 * @return string|bool True if valid, error message if invalid.
+	 */
+	protected function validate_checkbox_group_options( $value, array $options, string $label, array $errors ): string|bool {
+		if ( ! is_array( $value ) ) {
+			return $this->validate_options( $value, $options, $label, $errors );
+		}
+
+		foreach ( $value as $selected ) {
+			$result = $this->validate_options( $selected, $options, $label, $errors );
+			if ( true !== $result ) {
+				return $result;
+			}
 		}
 
 		return true;
@@ -577,7 +621,17 @@ class Validator {
 	protected function validate_date_format( $value, string $label, array $errors, string $format = Constants::DEFAULT_DATE_FORMAT ): string|bool {
 		$date = \DateTime::createFromFormat( $format, $value );
 
-		if ( false === $date || $date->format( $format ) !== $value ) {
+		if ( false === $date ) {
+			return $this->get_error_message(
+				$errors,
+				'format',
+				'%s must be a valid date in %s format',
+				$label,
+				$format
+			);
+		}
+
+		if ( $date->format( $format ) !== $value ) {
 			return $this->get_error_message(
 				$errors,
 				'format',
