@@ -87,11 +87,11 @@ class Config_Sanitizer {
 	protected function sanitize_wrapper_class( array $config ): array {
 		if ( isset( $config['wrapper_class'] ) ) {
 			if ( is_array( $config['wrapper_class'] ) ) {
-				$classes = array_map( 'sanitize_html_class', $config['wrapper_class'] );
+				$classes                 = array_map( 'sanitize_html_class', $config['wrapper_class'] );
 				$config['wrapper_class'] = implode( ' ', array_filter( $classes ) );
 			} elseif ( is_string( $config['wrapper_class'] ) ) {
-				$classes = explode( ' ', $config['wrapper_class'] );
-				$classes = array_map( 'sanitize_html_class', $classes );
+				$classes                 = explode( ' ', $config['wrapper_class'] );
+				$classes                 = array_map( 'sanitize_html_class', $classes );
 				$config['wrapper_class'] = implode( ' ', array_filter( $classes ) );
 			} else {
 				unset( $config['wrapper_class'] );
