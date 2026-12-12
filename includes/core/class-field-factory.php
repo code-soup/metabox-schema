@@ -111,12 +111,7 @@ class Field_Factory {
 			$config['template_base'] = $template_base;
 		}
 
-		$instance = new $class_name( $config );
-
-		// Type assertion for static analysis tools.
-		assert( $instance instanceof Abstract_Field );
-
-		return $instance;
+		return new $class_name( $config );
 	}
 
 	/**
