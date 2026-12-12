@@ -104,8 +104,11 @@ class Renderer {
 		}
 
 		// Validate entity type.
-		if ( isset( $config['entity'] ) && null !== $config['entity'] && ! is_object( $config['entity'] ) ) {
-			throw new \InvalidArgumentException( 'Renderer config entity must be object or null' );
+		if ( array_key_exists( 'entity', $config ) ) {
+			$entity = $config['entity'];
+			if ( null !== $entity && ! is_object( $entity ) ) {
+				throw new \InvalidArgumentException( 'Renderer config entity must be object or null' );
+			}
 		}
 
 		// Validate schema structure.
