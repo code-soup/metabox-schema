@@ -259,57 +259,56 @@ class Validator {
 	 * @param string $type  Field type.
 	 * @return mixed Sanitized value.
 	 */
-	protected function sanitize_by_type($value, string $type): mixed
-    {
-        switch ($type) {
-            case 'number':
-                if (!is_numeric($value)) {
-                    return $value;
-                }
-                // Preserve integer type when possible.
-                if ((string) (int) $value === (string) $value) {
-                    return (int) $value;
-                }
-                return (float) $value;
-            case 'email':
-                return sanitize_email($value);
-            case 'url':
-                return esc_url_raw($value);
-            case 'textarea':
-                return sanitize_textarea_field($value);
-            default:
-                /**
-                 * Filter sanitization for non-standard field types.
-                 *
-                 * Allows custom sanitization for field types not explicitly handled
-                 * by the validator (e.g., custom field types like checkbox_group).
-                 *
-                 * @param mixed|null $filtered_value Sanitized value. Return non-null to override default.
-                 * @param mixed      $value          Original unsanitized value.
-                 * @param string     $type           Field type.
-                 * @return mixed Sanitized value.
-                 */
-                $filtered_value = apply_filters(
-                    'codesoup_metabox_schema_sanitize_default',
-                    null,
-                    $value,
-                    $type
-                );
+	protected function sanitize_by_type( $value, string $type ): mixed {
+		switch ( $type ) {
+			case 'number':
+				if ( ! is_numeric( $value ) ) {
+					return $value;
+				}
+				// Preserve integer type when possible.
+				if ( (string) (int) $value === (string) $value ) {
+					return (int) $value;
+				}
+				return (float) $value;
+			case 'email':
+				return sanitize_email( $value );
+			case 'url':
+				return esc_url_raw( $value );
+			case 'textarea':
+				return sanitize_textarea_field( $value );
+			default:
+				/**
+				 * Filter sanitization for non-standard field types.
+				 *
+				 * Allows custom sanitization for field types not explicitly handled
+				 * by the validator (e.g., custom field types like checkbox_group).
+				 *
+				 * @param mixed|null $filtered_value Sanitized value. Return non-null to override default.
+				 * @param mixed      $value          Original unsanitized value.
+				 * @param string     $type           Field type.
+				 * @return mixed Sanitized value.
+				 */
+				$filtered_value = apply_filters(
+					'codesoup_metabox_schema_sanitize_default',
+					null,
+					$value,
+					$type
+				);
 
-                // If filter returned non-null value, use it.
-                if (null !== $filtered_value) {
-                    return $filtered_value;
-                }
+				// If filter returned non-null value, use it.
+				if ( null !== $filtered_value ) {
+					return $filtered_value;
+				}
 
-                // Handle arrays (e.g., checkbox groups, multi-selects).
-                if (is_array($value)) {
-                    return array_map('sanitize_text_field', $value);
-                }
+				// Handle arrays (e.g., checkbox groups, multi-selects).
+				if ( is_array( $value ) ) {
+					return array_map( 'sanitize_text_field', $value );
+				}
 
-                // Scalar values.
-                return sanitize_text_field(trim((string) $value));
-        }
-    }
+				// Scalar values.
+				return sanitize_text_field( trim( (string) $value ) );
+		}
+	}
 
 	/**
 	 * Check if value has validation errors.
@@ -319,6 +318,7 @@ class Validator {
 	 * @param mixed $value   Sanitized value to validate.
 	 * @param array $context Field context.
 	 * @return string|null Error message string if invalid, null if valid.
+	 * @throws \InvalidArgumentException If min or max validation config is not numeric.
 	 */
 	protected function has_validation_errors( $value, array $context ): ?string {
 		$validation = $context['validation'];
@@ -401,11 +401,11 @@ class Validator {
 	/**
 	 * Validate minimum value or length.
 	 *
-	 * @param mixed      $value  Value to validate.
-	 * @param int|float  $min    Minimum value or length.
-	 * @param string     $type   Field type.
-	 * @param string     $label  Field label.
-	 * @param array      $errors Custom error messages.
+	 * @param mixed     $value  Value to validate.
+	 * @param int|float $min    Minimum value or length.
+	 * @param string    $type   Field type.
+	 * @param string    $label  Field label.
+	 * @param array     $errors Custom error messages.
 	 * @return string|bool True if valid, error message if invalid.
 	 */
 	protected function validate_min( $value, int|float $min, string $type, string $label, array $errors ): string|bool {
@@ -427,11 +427,11 @@ class Validator {
 	/**
 	 * Validate maximum value or length.
 	 *
-	 * @param mixed      $value  Value to validate.
-	 * @param int|float  $max    Maximum value or length.
-	 * @param string     $type   Field type.
-	 * @param string     $label  Field label.
-	 * @param array      $errors Custom error messages.
+	 * @param mixed     $value  Value to validate.
+	 * @param int|float $max    Maximum value or length.
+	 * @param string    $type   Field type.
+	 * @param string    $label  Field label.
+	 * @param array     $errors Custom error messages.
 	 * @return string|bool True if valid, error message if invalid.
 	 */
 	protected function validate_max( $value, int|float $max, string $type, string $label, array $errors ): string|bool {
