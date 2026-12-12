@@ -1,0 +1,11 @@
+parameters:
+    level: 3
+    paths:
+        - includes
+    bootstrapFiles:
+        - vendor/php-stubs/wordpress-stubs/wordpress-stubs.php
+    checkMissingCallableSignature: false
+    ignoreErrors:
+        -
+            identifier: new.static
+            path: includes/core/class-renderer.php
