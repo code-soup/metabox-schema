@@ -364,6 +364,10 @@ $renderer->render_fields([
 
 Release versions are kept in sync across `metabox-schema.php`, `readme.txt`, and `composer.json` — see `docs/release-version-sync.md`.
 
+## Branches
+
+**`master`** is the slim runtime line for Composer and Packagist. **`develop`** holds tests, lint configs, and docs — check it out, run `composer install`, then `composer lint`, `composer phpstan`, and `composer test`. Open PRs against **`develop`**. RC work uses **`release/{semver}`**; promoted releases are tagged on **`master`** after approval (no `production` branch — libraries copy the runtime tree onto **`master`**).
+
 ## Agent Skills
 
 This package includes [Agent Skills](https://agentskills.io/) for AI-assisted development, compatible with [Skillshare](https://skillshare.runkids.cc/).
