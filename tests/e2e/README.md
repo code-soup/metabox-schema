@@ -18,7 +18,7 @@ To run inside `wordpress-develop` / `wp-phpunit`:
 
 1. Clone [WordPress develop](https://github.com/WordPress/wordpress-develop) and install its test dependencies.
 2. Point `WP_TESTS_DIR` at the checkout’s `tests/phpunit` tree.
-3. Bootstrap this plugin from your test plugin’s `bootstrap.php` (load `vendor/autoload.php` from this repo).
+3. Load this package from your test plugin’s `bootstrap.php` via `vendor/autoload.php` (Composer dependency or path repository).
 4. Move or duplicate cases from `tests/integration/` into the WP test suite as needed.
 
 Until that wiring exists, `composer test` runs unit + integration stubs + this scaffold via PHPUnit.
