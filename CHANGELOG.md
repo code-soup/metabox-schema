@@ -5,11 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.3.1] - 2026-12-13
+
+### Removed
+
+- Erroneous WordPress plugin bootstrap (`metabox-schema.php`) and `readme.txt` — this package is distributed via Composer only; consumers load classes through `vendor/autoload.php`.
 
 ### Changed
 
-- Minimum PHP version is **8.2** (aligned with `composer.json` and plugin headers)
+- Minimum PHP version is **8.2** (aligned with `composer.json` only; no standalone plugin headers).
+
+### Documentation
+
+- README installation is Composer-only; `docs/release-version-sync.md` uses `composer.json` as the version source of truth.
 
 ## [1.3.0] - 2026-07-05
 
@@ -38,7 +46,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     - `get_help_position()` - Returns help text position (with filter support)
 - **Radio field** (`radio`) - Single selection from inline options with option allowlist validation
 - **Checkbox field** (`checkbox`) - Single yes/no or agreement checkbox
-- **WordPress plugin distribution**: `metabox-schema.php` bootstrap, `readme.txt` (Requires/Tested/Stable tag), `METABOX_SCHEMA_VERSION` constant
 
 ### Changed
 
