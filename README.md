@@ -27,8 +27,6 @@ Schema-driven form generator system for WordPress developers. Define fields as P
 composer require codesoup/metabox-schema
 ```
 
-**WordPress plugin:** copy this repository into `wp-content/plugins/metabox-schema`, run `composer install --no-dev`, and activate **Metabox Schema**. See `readme.txt` for WordPress.org-style metadata (`Requires at least`, `Tested up to`, etc.).
-
 ## Quick Start
 
 ```php
@@ -362,7 +360,7 @@ $renderer->render_fields([
 - PHP 8.2+
 - WordPress 6.0+ (for escaping functions, `wp_editor`, and media library)
 
-Release versions are kept in sync across `metabox-schema.php`, `readme.txt`, and `composer.json` — see `docs/release-version-sync.md`.
+Release version is declared in `composer.json` — see `docs/release-version-sync.md` on the `develop` branch.
 
 ## Branches
 
