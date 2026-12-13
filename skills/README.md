@@ -49,7 +49,7 @@ Skills are maintained against the PHP package in `includes/`. After releases, se
 
 - Skillshare CLI installed
 - AI tool with Skillshare support (Cursor, Windsurf, etc.)
-- Package PHP 8.1+, WordPress 6.0+ (see root `readme.txt`)
+- Package PHP 8.2+, WordPress 6.0+ (see root `README.md` Requirements)
 
 ## License
 

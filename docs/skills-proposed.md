@@ -70,16 +70,16 @@ These complement the existing six skills after the [skills audit](skills-audit-r
 
 ## 4. `packaging-and-releases`
 
-**Problem:** Dual distribution (Composer library + optional WordPress plugin bootstrap) and version sync are undocumented in skills.
+**Problem:** Composer-only release flow and version sync are undocumented in skills.
 
-**When to use:** Cutting releases, wordpress.org zips, cache busting for media assets.
+**When to use:** Cutting releases, promoting slim `master`, cache busting for media assets.
 
 **Should cover:**
 
-- `docs/release-version-sync.md` checklist
-- `METABOX_SCHEMA_VERSION`, `composer.json` version, `readme.txt` Stable tag
-- `composer install --no-dev` before plugin zip
-- What to exclude from release archives (`vendor` policy, `docs/` vs `skills/`)
+- `docs/release-version-sync.md` checklist (`composer.json` version, CHANGELOG)
+- Optional `METABOX_SCHEMA_VERSION` constant for consumer-defined cache busting; default reads `composer.json`
+- Slim `master` runtime tree vs full `develop` branch
+- What to exclude from Packagist archives (`docs/`, `skills/`, tests on `develop`)
 
 **Suggested location:** `skills/packaging-and-releases/SKILL.md`  
 **Examples:** `examples/github-release-zip.md`
