@@ -10,7 +10,7 @@
  * Description:       Schema-driven form builder for WordPress: render fields, sanitize POST data, and validate input against a PHP schema.
  * Version:           1.3.0
  * Requires at least: 6.0
- * Requires PHP:      8.4
+ * Requires PHP:      8.2
  * Tested up to:      7.1
  * Author:            Code Soup
  * Author URI:        https://codesoup.co
