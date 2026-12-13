@@ -359,7 +359,7 @@ $renderer->render_fields([
 
 ## Requirements
 
-- PHP 8.1+
+- PHP 8.2+
 - WordPress 6.0+ (for escaping functions, `wp_editor`, and media library)
 
 Release versions are kept in sync across `metabox-schema.php`, `readme.txt`, and `composer.json` — see `docs/release-version-sync.md`.
