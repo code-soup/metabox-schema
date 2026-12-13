@@ -3,7 +3,7 @@ Contributors: codesoup
 Tags: forms, schema, validation, metabox, fields
 Requires at least: 6.0
 Tested up to: 7.1
-Requires PHP: 8.4
+Requires PHP: 8.2
 Stable tag: 1.3.0
 License: MIT
 License URI: https://opensource.org/licenses/MIT
@@ -44,7 +44,7 @@ No. It is a library. You use `Renderer` and `Validator` in your own plugin or th
 
 = What PHP version is required? =
 
-PHP 8.1 or newer.
+PHP 8.2 or newer.
 
 == Changelog ==
 
