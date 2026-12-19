@@ -16,7 +16,7 @@ use CodeSoup\Options\Manager as OptionsManager;
 defined( 'ABSPATH' ) || exit;
 
 const BLADES_DEMO_MANAGER_KEY = 'blades_field_gallery';
-const BLADES_DEMO_PAGE_ID    = 'gallery';
+const BLADES_DEMO_PAGE_ID     = 'gallery';
 const BLADES_DEMO_FORM_PREFIX = 'blades_field_gallery';
 
 /**
@@ -26,18 +26,18 @@ function blades_demo_register_options(): void {
 	$manager = OptionsManager::create(
 		BLADES_DEMO_MANAGER_KEY,
 		array(
-			'post_type' => 'blades-field-gallery',
-			'prefix'    => 'blades_demo_',
-			'menu'      => array(
+			'post_type'    => 'blades-field-gallery',
+			'prefix'       => 'blades_demo_',
+			'menu'         => array(
 				'label'    => __( 'Blades', 'your-textdomain' ),
 				'icon'     => 'dashicons-art',
 				'position' => 81,
 			),
-			'ui'        => array(
+			'ui'           => array(
 				'mode'         => 'tabs',
 				'tab_position' => 'top',
 			),
-			'assets'    => array(
+			'assets'       => array(
 				'disable_branding' => true,
 			),
 			'integrations' => array(
@@ -117,6 +117,8 @@ function blades_demo_default_values(): array {
 
 /**
  * Render helper used by metabox-template.php.
+ *
+ * @param string $schema_path Absolute path to a gallery schema PHP file.
  */
 function blades_demo_render_metabox( string $schema_path ): void {
 	$schema  = require $schema_path;

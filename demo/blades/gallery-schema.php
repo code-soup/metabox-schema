@@ -14,7 +14,7 @@ return array(
 		'type'    => 'html',
 		'content' => '<h3>' . esc_html__( 'Basic inputs', 'codesoup-metabox-schema' ) . '</h3>',
 	),
-	'demo_text'      => array(
+	'demo_text' => array(
 		'type'       => 'text',
 		'label'      => __( 'Text', 'codesoup-metabox-schema' ),
 		'grid'       => 'start',
@@ -22,12 +22,12 @@ return array(
 			'placeholder' => __( 'Sample text', 'codesoup-metabox-schema' ),
 		),
 	),
-	'demo_email'     => array(
+	'demo_email' => array(
 		'type'  => 'email',
 		'label' => __( 'Email', 'codesoup-metabox-schema' ),
 		'grid'  => 'end',
 	),
-	'demo_url'       => array(
+	'demo_url' => array(
 		'type'       => 'url',
 		'label'      => __( 'URL', 'codesoup-metabox-schema' ),
 		'grid'       => 'start',
@@ -35,17 +35,17 @@ return array(
 			'format' => 'url',
 		),
 	),
-	'demo_number'    => array(
+	'demo_number' => array(
 		'type'  => 'number',
 		'label' => __( 'Number', 'codesoup-metabox-schema' ),
 		'grid'  => 'end',
 	),
-	'demo_date'      => array(
+	'demo_date' => array(
 		'type'  => 'date',
 		'label' => __( 'Date', 'codesoup-metabox-schema' ),
 		'grid'  => 'start',
 	),
-	'demo_select'    => array(
+	'demo_select' => array(
 		'type'    => 'select',
 		'label'   => __( 'Select', 'codesoup-metabox-schema' ),
 		'grid'    => 'end',
@@ -54,16 +54,16 @@ return array(
 			'inactive' => __( 'Inactive', 'codesoup-metabox-schema' ),
 		),
 	),
-	'demo_textarea'  => array(
+	'demo_textarea' => array(
 		'type'  => 'textarea',
 		'label' => __( 'Textarea', 'codesoup-metabox-schema' ),
 		'rows'  => 3,
 	),
-	'demo_checkbox'  => array(
+	'demo_checkbox' => array(
 		'type'  => 'checkbox',
 		'label' => __( 'Checkbox', 'codesoup-metabox-schema' ),
 	),
-	'demo_radio'     => array(
+	'demo_radio' => array(
 		'type'    => 'radio',
 		'label'   => __( 'Radio', 'codesoup-metabox-schema' ),
 		'options' => array(
@@ -80,17 +80,17 @@ return array(
 			'webhook' => __( 'Webhooks', 'codesoup-metabox-schema' ),
 		),
 	),
-	'demo_color'     => array(
+	'demo_color' => array(
 		'type'  => 'color',
 		'label' => __( 'Color', 'codesoup-metabox-schema' ),
 		'grid'  => 'start',
 	),
-	'demo_tel'       => array(
+	'demo_tel' => array(
 		'type'  => 'tel',
 		'label' => __( 'Telephone', 'codesoup-metabox-schema' ),
 		'grid'  => 'end',
 	),
-	'demo_range'     => array(
+	'demo_range' => array(
 		'type'       => 'range',
 		'label'      => __( 'Range', 'codesoup-metabox-schema' ),
 		'attributes' => array(
@@ -99,7 +99,7 @@ return array(
 			'step' => '1',
 		),
 	),
-	'demo_media'     => array(
+	'demo_media' => array(
 		'type'  => 'media',
 		'label' => __( 'Media', 'codesoup-metabox-schema' ),
 	),
