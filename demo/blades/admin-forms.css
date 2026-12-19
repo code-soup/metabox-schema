@@ -1,0 +1,50 @@
+/**
+ * metabox-schema + Blades: form layout tweaks for wp-admin.
+ *
+ * Enqueue after vendor Blades CSS and your `.pico-admin` overrides.
+ * Copy into your webpack pipeline or load as a standalone stylesheet.
+ */
+
+.pico-admin input[type="checkbox"]:not([role="switch"]) {
+	margin-inline-end: 0.5rem;
+	width: 1rem;
+}
+
+/*
+ * Single checkbox field order is label, input, help. Pico's `input + small`
+ * rule applies a negative margin-top to help text; reset layout for that case.
+ */
+.pico-admin p:has(> input[type="checkbox"]:not([role="switch"])) > label:first-of-type {
+	display: block;
+	margin-bottom: var(--pico-form-element-spacing-vertical);
+}
+
+.pico-admin p:has(> input[type="checkbox"]:not([role="switch"])) > input[type="checkbox"]:not([role="switch"]) {
+	display: inline-block;
+	margin-top: 0;
+	vertical-align: top;
+}
+
+.pico-admin p:has(> input[type="checkbox"]:not([role="switch"])) > small {
+	display: block;
+	margin-top: var(--pico-form-element-spacing-vertical);
+	margin-bottom: 0;
+	width: 100%;
+}
+
+.pico-admin input[type="color"] {
+	max-width: 8rem;
+	padding: 0.125rem;
+}
+
+/* Keep TinyMCE / quicktags chrome out of Pico button tokens. */
+.pico-admin .wp-editor-wrap {
+	--pico-button-background-color: initial;
+	--pico-button-border-color: initial;
+	--pico-button-color: initial;
+}
+
+.pico-admin .wp-editor-wrap .mce-toolbar .mce-btn button,
+.pico-admin .wp-editor-wrap .wp-switch-editor {
+	all: revert;
+}

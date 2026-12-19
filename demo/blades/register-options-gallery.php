@@ -89,6 +89,16 @@ function blades_demo_enqueue_assets( string $dist_url, string $version ): void {
 		array( 'your-plugin-blades-vendor' ),
 		$version
 	);
+
+	$forms_css = plugin_dir_path( __FILE__ ) . 'admin-forms.css';
+	if ( is_readable( $forms_css ) ) {
+		wp_enqueue_style(
+			'your-plugin-blades-forms',
+			plugins_url( 'admin-forms.css', __FILE__ ),
+			array( 'your-plugin-blades-admin' ),
+			(string) filemtime( $forms_css )
+		);
+	}
 }
 
 /**
