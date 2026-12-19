@@ -37,8 +37,11 @@ Run `npm run build` (or your dev build). Webpack typically emits:
 |------|------|
 | `dist/styles/vendor-libs.css` | Blades/Pico base (`@scope (.pico)`) |
 | `dist/styles/admin-common.css` | Plugin overrides (e.g. `.pico-admin` density) |
+| `demo/blades/admin-forms.css` | metabox-schema field layout fixes (single checkbox + help, color input, wp-editor isolation) |
 
-**Enqueue both** on your options admin screen. The Pico scope only applies inside an element with class `pico`.
+**Enqueue vendor + admin CSS, then `admin-forms.css`** on your options admin screen (see `blades_demo_enqueue_assets()`). The Pico scope only applies inside an element with class `pico`.
+
+`admin-forms.css` targets single checkboxes where the renderer outputs **label → input → help**. Pico’s `input + small` rule pulls help text up with a negative margin; the `:has(> input[type=checkbox])` rules in this file restore block layout under `.pico-admin`.
 
 ## 3. Wrap rendered fields
 
