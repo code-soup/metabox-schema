@@ -2,6 +2,10 @@
 
 Agent skills for AI-assisted development, compatible with Skillshare.
 
+## Admin styling
+
+For Blades/Pico CSS with options pages and the Renderer, see [demo/blades/](../demo/blades/README.md) in the package root (consumer setup, not a skill).
+
 ## Available Skills
 
 - **schema-definition** - Define field schemas with validation rules
