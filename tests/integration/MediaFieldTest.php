@@ -109,8 +109,8 @@ final class MediaFieldTest extends FieldTestCase
         $method = (new ReflectionClass($field))->getMethod('get_version');
         $method->setAccessible(true);
 
-        self::assertSame('1.3.1', $method->invoke($field));
-        self::assertSame('1.3.1', $method->invoke($field));
+        self::assertSame('1.4.0', $method->invoke($field));
+        self::assertSame('1.4.0', $method->invoke($field));
     }
 
     public function test_get_version_falls_back_when_composer_has_no_version_key(): void
