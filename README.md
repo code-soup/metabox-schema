@@ -4,10 +4,15 @@ Schema-driven form generator system for WordPress developers. Define fields as P
 
 ![Metabox Schema Screenshot](assets/screenshot-01.png)
 
+## Demo: Blades styling
+
+To style admin forms with [@sveti/blades](https://github.com/open-sveti/blades) together with [codesoup/options](https://github.com/code-soup/options), see **[demo/blades/](demo/blades/README.md)** — webpack setup, `.pico` wrapper markup, enqueue order (`vendor-libs.css` then `admin-common.css`), and a full gallery schema example with screenshot.
+
 ## What This Package Does
 
 1. **Render form fields** from a schema definition
 2. **Sanitize and validate submitted data** against the same schema
+3. **Normalize stored documents** (entity JSON, API payloads) with the same schema via `Schema::normalize()`
 
 ## Key Features
 
@@ -56,6 +61,22 @@ if ( $validator->has_errors() ) {
     $errors = $validator->get_errors();
 }
 ```
+
+### Persisted documents (entities, JSON in `post_content`)
+
+For CPT-style JSON documents (for example with [code-soup/post-type-kit](https://github.com/code-soup/post-type-kit)), use the same schema array for admin forms and for hydration:
+
+```php
+use CodeSoup\MetaboxSchema\Schema;
+
+// New / empty document — defaults only
+$document = Schema::defaults( $schema );
+
+// Load from DB, import, or merge stored data with a partial update
+$document = Schema::normalize( array_merge( $stored, $patch ), $schema );
+```
+
+`html`, `label`, and `help` field types are still omitted from the normalized document (display-only rows). Form POST handling continues to use `Validator` directly; `Schema` is a thin façade for document-shaped arrays.
 
 ## Examples
 
@@ -254,6 +275,19 @@ if ( $validator->has_errors() ) {
 }
 ```
 
+### Schema (document normalization)
+
+```php
+use CodeSoup\MetaboxSchema\Schema;
+
+$defaults  = Schema::defaults( $schema );
+$document  = Schema::normalize( $data, $schema );
+
+// Optional: reuse one Validator instance (shared error state)
+$validator = new Validator();
+$document  = Schema::normalize( $data, $schema, $validator );
+```
+
 ### Field Methods (Available in Templates)
 
 **Common Methods (All Fields):**
@@ -347,6 +381,7 @@ $renderer->render_fields([
 
 - **Renderer** - Static `render()` method, extensible protected methods
 - **Validator** - Instance-based, extensible validation rules
+- **Schema** - Static `defaults()` / `normalize()` for persisted document arrays
 - **Field_Factory** - Creates field instances from configuration
 - **Abstract_Field** - Base class for all field types
 - **Field Classes** - Input_Field, Textarea_Field, Select_Field, Media_Field, WP_Editor_Field, HTML_Field, Label_Field, Help_Field
@@ -373,6 +408,7 @@ This package includes [Agent Skills](https://agentskills.io/) for AI-assisted de
 ### Available Skills
 
 - **schema-definition** - Define field schemas with validation rules
+- **schema-document** - Normalize persisted entity documents with `Schema::defaults()` / `Schema::normalize()`
 - **field-renderer** - Render forms from schemas
 - **template-creator** - Create custom field templates
 - **validator** - Validate and sanitize user input
