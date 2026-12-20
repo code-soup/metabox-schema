@@ -2,7 +2,7 @@
 
 This folder shows how to style [codesoup/metabox-schema](https://github.com/code-soup/metabox-schema) admin forms with [@sveti/blades](https://github.com/open-sveti/blades) (Pico-compatible CSS) and [codesoup/options](https://github.com/code-soup/options) options pages.
 
-![Field gallery with Blades CSS](screenshot.png)
+![Field gallery with Blades CSS (same screenshot as main README)](https://github.com/code-soup/metabox-schema/raw/master/assets/screenshot-01.png)
 
 ## 1. Install npm + Composer packages
 
@@ -62,4 +62,4 @@ Hook asset loading with `admin_enqueue_scripts` and match the page slug `codesou
 
 ## Screenshot
 
-`screenshot.png` is a wp-admin capture of the gallery with Blades CSS applied (`.pico` + `vendor-libs.css` + `admin-common.css`).
+The gallery preview uses the shared image [`assets/screenshot-01.png`](https://github.com/code-soup/metabox-schema/raw/master/assets/screenshot-01.png) (canonical on `master`): a wp-admin capture with Blades CSS applied (`.pico` + `vendor-libs.css` + `admin-common.css`).
