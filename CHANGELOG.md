@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.0] - 2026-12-20
+
+### Added
+
+- **`Schema` document helpers** (`CodeSoup\MetaboxSchema\Schema`) for persisted entity payloads (JSON documents, imports, hydration outside the admin save cycle):
+  - `Schema::defaults( $schema, ?$validator )` — full field map with schema defaults (empty document / new post).
+  - `Schema::normalize( $data, $schema, ?$validator )` — sanitize and validate a fragment; delegates to `Validator::validate()`.
+- Unit tests in `tests/unit/SchemaTest.php`.
+
+### Documentation
+
+- README: document persistence section and `Schema` API reference.
+- Agent skill `skills/schema-document/` for entity document normalization.
+
 ## [1.3.1] - 2026-12-13
 
 ### Removed
