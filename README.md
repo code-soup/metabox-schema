@@ -6,7 +6,7 @@ Schema-driven form generator system for WordPress developers. Define fields as P
 
 ## Demo: Blades styling
 
-To style admin forms with [@sveti/blades](https://github.com/open-sveti/blades) together with [codesoup/options](https://github.com/code-soup/options), see **[demo/blades/](demo/blades/README.md)** — webpack setup, `.pico` wrapper markup, enqueue order (`vendor-libs.css` then `admin-common.css`), and a full gallery schema example with screenshot.
+To style admin forms with [@sveti/blades](https://github.com/open-sveti/blades) together with [codesoup/options](https://github.com/code-soup/options), see the **[Blades styling demo](https://github.com/code-soup/metabox-schema/blob/demo/blades/demo/blades/README.md)** on the [`demo/blades`](https://github.com/code-soup/metabox-schema/tree/demo/blades) branch — webpack setup, `.pico` wrapper markup, enqueue order (`vendor-libs.css` then `admin-common.css`), and a full gallery schema example with screenshot.
 
 ## What This Package Does
 
