@@ -4,10 +4,6 @@ Schema-driven form generator system for WordPress developers. Define fields as P
 
 ![Metabox Schema Screenshot](assets/screenshot-01.png)
 
-## Demo: Blades styling
-
-To style admin forms with [@sveti/blades](https://github.com/open-sveti/blades) together with [codesoup/options](https://github.com/code-soup/options), see the **[Blades styling demo](https://github.com/code-soup/metabox-schema/blob/demo%2Fblades/demo/blades/README.md)** on the [`demo/blades`](https://github.com/code-soup/metabox-schema/tree/demo%2Fblades) branch — webpack setup, `.pico` wrapper markup, enqueue order (`vendor-libs.css` then `admin-common.css`), and a full gallery schema example with screenshot.
-
 ## What This Package Does
 
 1. **Render form fields** from a schema definition
@@ -86,6 +82,10 @@ See the `docs/` directory for complete working examples:
 - **`custom-templates.php`** - Override default field templates
 - **`extend-validator.php`** - Add custom validation rules
 - **`extend-renderer.php`** - Customize rendering behavior
+
+## Demo: Blades styling
+
+To style admin forms with [@sveti/blades](https://github.com/open-sveti/blades) together with [codesoup/options](https://github.com/code-soup/options), see the **[Blades styling demo](https://github.com/code-soup/metabox-schema/blob/demo%2Fblades/demo/blades/README.md)** on the [`demo/blades`](https://github.com/code-soup/metabox-schema/tree/demo%2Fblades) branch — webpack setup, `.pico` wrapper markup, enqueue order (`vendor-libs.css` then `admin-common.css`), and a full gallery schema example with screenshot.
 
 ## Core Concepts
 
