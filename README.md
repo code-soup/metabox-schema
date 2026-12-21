@@ -395,7 +395,9 @@ $renderer->render_fields([
 - PHP 8.2+
 - WordPress 6.0+ (for escaping functions, `wp_editor`, and media library)
 
-Release version is declared in `composer.json` — see `docs/release-version-sync.md` on the `develop` branch.
+**Latest release:** [v1.3.1](https://github.com/code-soup/metabox-schema/releases/tag/v1.3.1) ([all releases](https://github.com/code-soup/metabox-schema/releases)).
+
+On **`master`**, the `"version"` in `composer.json` matches the latest Git tag (and the Packagist dist consumers install). Runtime may land on `master` before the tag is cut; until then, treat [GitHub Releases](https://github.com/code-soup/metabox-schema/releases) as the published version, not a higher `composer.json` value alone. Maintainer checklist: `docs/release-version-sync.md` on the **`develop`** branch.
 
 ## Branches
 
